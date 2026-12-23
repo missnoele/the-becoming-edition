@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8fb">
+  <meta name="description" content="The Becoming Edition: your personal growth space.">
+  <title>The Becoming Edition</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark">b.</div>
+        <div><div class="eyebrow">YOUR PERSONAL GROWTH SPACE</div><div class="brand-name">The Becoming Edition</div></div>
+      </div>
+      <button class="icon-button" id="settings-open" aria-label="Settings">⚙</button>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div><p class="eyebrow" id="today-label">YOUR DAY, YOUR PACE</p><h1>Become, <em>one day at a time.</em></h1><p class="muted">Small promises. Kept gently. Repeated often.</p></div>
+        <div class="date-pill" id="date-pill"></div>
+      </section>
+
+      <nav class="tabs" aria-label="Main navigation">
+        <button class="tab active" data-page="home">Today</button>
+        <button class="tab" data-page="habits">Habits</button>
+        <button class="tab" data-page="character">Character</button>
+        <button class="tab" data-page="learn">Brain stack</button>
+        <button class="tab" data-page="planner">Planner</button>
+      </nav>
+
+      <section class="page active" id="page-home">
+        <div class="hero-card">
+          <div><span class="eyebrow light">TODAY'S REMINDER</span><h2>You don't have to do everything.<br><em>Just return to what matters.</em></h2><p>Progress is built by coming back, not by being perfect.</p></div>
+          <div class="flower" aria-hidden="true">✿</div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR DAILY RESET</span><h2>Today's focus</h2></div><span class="soft-tag" id="completion-label">0 of 5 complete</span></div>
+        <div class="panel">
+          <div id="daily-tasks" class="task-list"></div>
+          <form id="add-task-form" class="inline-form"><input id="new-task" maxlength="90" placeholder="Add one small task…" aria-label="New task"><button class="pink-button" type="submit">Add</button></form>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title"><span>Water check-in</span><span class="mini-icon">♡</span></div>
+            <div class="big-number"><span id="water-value">0</span><small> / 8 glasses</small></div>
+            <div class="stepper"><button data-step="water" data-delta="-1" aria-label="Decrease water">−</button><div class="meter"><span id="water-meter"></span></div><button data-step="water" data-delta="1" aria-label="Increase water">+</button></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>How are you feeling?</span><span class="mini-icon">✧</span></div>
+            <div class="mood-picker" id="mood-picker">
+              <button data-mood="Calm">☁️<small>Calm</small></button><button data-mood="Good">🌷<small>Good</small></button><button data-mood="Okay">🌤️<small>Okay</small></button><button data-mood="Low">🌙<small>Low</small></button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>A thought to keep</span><span class="eyebrow">DAILY NOTE</span></div>
+          <textarea id="daily-note" rows="3" placeholder="What is on your mind today?"></textarea>
+        </div>
+      </section>
+
+      <section class="page" id="page-habits">
+        <div class="page-intro"><span class="eyebrow">GENTLE CONSISTENCY</span><h2>Habits that hold you.</h2><p class="muted">Start with the smallest version. You can always do more, but you never have to.</p></div>
+        <div class="panel"><div class="section-heading compact"><h3>Daily habit check-in</h3><span class="soft-tag" id="habit-date"></span></div><div id="habit-list" class="habit-list"></div></div>
+        <div class="panel"><div class="panel-title"><span>Your habit ideas</span><span class="eyebrow">EDIT YOUR LIST</span></div><form id="add-habit-form" class="inline-form"><input id="new-habit" maxlength="70" placeholder="Add a habit…"><button class="pink-button">Add</button></form><div id="habit-library" class="chip-list"></div></div>
+        <div class="quote-card"><span>THE COMEBACK RULE</span><p>Missed a day? No catching up. No starting over. Just do the next small step.</p></div>
+      </section>
+
+      <section class="page" id="page-character">
+        <div class="page-intro"><span class="eyebrow">WHO YOU ARE BECOMING</span><h2>Character, in practice.</h2><p class="muted">Choose the qualities you want to practice. Let them show up in ordinary moments.</p></div>
+        <div class="panel"><div class="panel-title"><span>Personal standards</span><span class="eyebrow">TODAY'S PRACTICE</span></div><div id="standards-list" class="task-list"></div></div>
+        <div class="panel"><label for="character-reflection" class="field-label">What did I handle well today?</label><textarea id="character-reflection" rows="3" placeholder="A moment when I showed patience, honesty, courage…"></textarea><label for="character-growth" class="field-label">What would I like to handle differently next time?</label><textarea id="character-growth" rows="3" placeholder="Be honest, not harsh."></textarea><label for="boundary-practice" class="field-label">One boundary or clear communication moment</label><textarea id="boundary-practice" rows="2" placeholder="What did I say, or what could I say?"></textarea></div>
+        <div class="panel"><div class="panel-title"><span>Your qualities</span><span class="eyebrow">YOUR NORTH STAR</span></div><div class="quality-grid" id="qualities"></div></div>
+      </section>
+
+      <section class="page" id="page-learn">
+        <div class="page-intro"><span class="eyebrow">FEED YOUR CURIOSITY</span><h2>Build your brain stack.</h2><p class="muted">Learn it. Explain it. Connect it to real life.</p></div>
+        <div class="panel">
+          <form id="learning-form">
+            <label class="field-label" for="learn-subject">Learning area</label><select id="learn-subject"><option>Psychology & human behavior</option><option>Vocabulary & communication</option><option>History & culture</option><option>Science & the world</option><option>Financial literacy</option><option>Life skills</option><option>Critical thinking</option><option>Other</option></select>
+            <label class="field-label" for="learn-topic">What did you learn about?</label><input id="learn-topic" required maxlength="100" placeholder="e.g. How habits form">
+            <label class="field-label" for="learn-notes">Explain it in your own words</label><textarea id="learn-notes" rows="3" placeholder="What does it mean?"></textarea>
+            <label class="field-label" for="learn-apply">How can you use it?</label><textarea id="learn-apply" rows="2" placeholder="Where might this show up in everyday life?"></textarea>
+            <button class="pink-button full-button">Save to my knowledge library</button>
+          </form>
+        </div>
+        <div class="section-heading"><h3>Your knowledge library</h3><span class="soft-tag" id="learning-count">0 entries</span></div><div id="learning-library" class="entry-list"></div>
+        <div class="panel"><div class="panel-title"><span>Vocabulary journal</span><span class="eyebrow">ONE WORD AT A TIME</span></div><form id="vocab-form"><input id="vocab-word" required maxlength="50" placeholder="New word"><textarea id="vocab-meaning" rows="2" placeholder="Meaning in your own words"></textarea><input id="vocab-example" maxlength="160" placeholder="Use it in a sentence"><button class="pink-button full-button">Save word</button></form><div id="vocab-list" class="entry-list"></div></div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-intro"><span class="eyebrow">MAKE ROOM FOR WHAT MATTERS</span><h2>Your bigger picture.</h2><p class="muted">Plan lightly. Leave room for real life.</p></div>
+        <div class="panel"><div class="panel-title"><span>Weekly priorities</span><span class="eyebrow">THIS WEEK</span></div><div id="weekly-priorities"></div><label class="field-label" for="weekly-win">A win from this week</label><textarea id="weekly-win" rows="2" placeholder="Something I did, learned, or tried…"></textarea><label class="field-label" for="weekly-next">Next week's focus</label><textarea id="weekly-next" rows="2" placeholder="One thing to keep simple…"></textarea></div>
+        <div class="panel"><div class="panel-title"><span>Monthly reflection</span><span class="eyebrow">PAUSE & NOTICE</span></div><label class="field-label" for="month-select">Month</label><input id="month-select" type="month"><label class="field-label" for="monthly-proud">What am I proud of?</label><textarea id="monthly-proud" rows="2"></textarea><label class="field-label" for="monthly-learned">What did I learn about myself?</label><textarea id="monthly-learned" rows="2"></textarea><label class="field-label" for="monthly-next">What do I want to carry forward?</label><textarea id="monthly-next" rows="2"></textarea><button id="save-month" class="pink-button full-button">Save monthly reflection</button></div>
+        <div class="quote-card"><span>WHEN YOU FALL OUT OF ROUTINE</span><p>Don't wait for Monday. Don't punish yourself. Pick one tiny action and return today.</p></div>
+      </section>
+    </main>
+
+    <footer><span>THE BECOMING EDITION</span><span>made for your becoming ♡</span></footer>
+  </div>
+
+  <dialog id="settings-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">YOUR SPACE</span><h2>Settings & backup</h2></div><button class="icon-button" id="settings-close">×</button></div>
+    <div class="settings-block"><h3>Cloud sync across devices</h3><p class="muted small">Connect a private sync account to keep your iPhone and iPad up to date. Local saving works even before cloud sync is configured.</p>
+      <div id="sync-status" class="sync-status">Saved on this device</div>
+      <label class="field-label" for="supabase-url">Supabase project URL</label><input id="supabase-url" placeholder="https://your-project.supabase.co">
+      <label class="field-label" for="supabase-key">Supabase anon/public key</label><input id="supabase-key" placeholder="Public anon key" autocomplete="off">
+      <button id="connect-cloud" class="pink-button full-button">Connect cloud sync</button>
+      <div class="auth-fields"><label class="field-label" for="sync-email">Email</label><input id="sync-email" type="email" placeholder="you@example.com"><label class="field-label" for="sync-password">Password</label><input id="sync-password" type="password" placeholder="At least 8 characters"><div class="button-row"><button id="sign-up" class="outline-button">Create account</button><button id="sign-in" class="pink-button">Sign in</button></div><button id="sign-out" class="text-button">Sign out</button></div>
+    </div>
+    <div class="settings-block"><h3>Keep a backup</h3><p class="muted small">Export a copy of your planner data or restore a previous backup.</p><div class="button-row"><button id="export-data" class="outline-button">Export backup</button><label class="outline-button file-label">Import backup<input id="import-data" type="file" accept="application/json"></label></div></div>
+    <div class="settings-block"><h3>Privacy note</h3><p class="muted small">Your entries are stored in this browser on this device unless you configure cloud sync. Use a password you don't share. Never put highly sensitive information in a personal journal app.</p></div>
+    <p id="settings-message" class="small muted" role="status"></p>
+  </dialog>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body>
+</html>
